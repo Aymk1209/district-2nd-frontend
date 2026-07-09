@@ -125,16 +125,17 @@
     try {
       // 3. Send the POST request to your Vercel backend
      // Replace this with your actual Vercel URL
-const BACKEND_URL = "https://district-2nd-backend.vercel.app";
+// Replace the URL below with your actual Vercel project URL
+const API_URL = "district-2nd-backend-xt67-88gj5mc7r-yogimanikantas-projects.vercel.app";
 
-async function sendOrder(itemData) {
+async function sendOrder(orderData) {
     try {
-        const response = await fetch(`${BACKEND_URL}/api/orders`, {
+        const response = await fetch(API_URL, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(itemData),
+            body: JSON.stringify(orderData),
         });
         
         const data = await response.json();
