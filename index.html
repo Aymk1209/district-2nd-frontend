@@ -22,12 +22,22 @@
         .footer-btn { background: #e1c16e; color: #1a2e1a; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; }
     </style>
     <script>
-        function sendOrder(item, price) {
-            const uniqueID = Math.floor(1000 + Math.random() * 9000);
-            const message = `Hello! I would like to order: ${item} - ${price}. Order ID: #${uniqueID}`;
-            const url = `https://wa.me/918639641452?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
-        }
+    function sendOrder(itemName, price) {
+        // 1. Generate a random 4-digit ID
+        const uniqueId = Math.floor(1000 + Math.random() * 9000);
+
+        // 2. Your number (Make sure to include '91' for India)
+        const phoneNumber = "91863941452"; 
+        
+        // 3. The message format
+        const message = `Hello! I would like to order: ${itemName}. Price: ₹${price}. Ref ID: ${uniqueId}`;
+        
+        // 4. Create the link
+        const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        
+        // 5. Open in new tab
+        window.open(url, '_blank');
+    }
     </script>
 </head>
 <body>
